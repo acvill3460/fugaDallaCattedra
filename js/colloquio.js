@@ -9,7 +9,7 @@
 const CONFIG_COLLOQUIO = {
   /* Incolla qui l'URL /exec della web app Apps Script, dopo il deploy.
      Finché resta vuoto la sezione si presenta spenta, senza rompersi. */
-  urlProxy: "https://script.google.com/macros/s/AKfycbydd1Xu7a5S3db7eVqSJE8VcaCVUz0IDjFnDiqQzDZtb2Z3X1E7bc5yyPZeL3nUe7g1qA/exec",
+  urlProxy: "https://script.google.com/macros/s/AKfycbwzyqhzADmemnbC3c28Z-G_xnAK-w5WGLaTd5vPTTPPEFgBkLDc_a1N3GouPk805_8q/exec",
 
   /* Quante domande può fare un visitatore in una visita. Serve a te,
      non a lui: ogni scambio consuma token della tua chiave. */
