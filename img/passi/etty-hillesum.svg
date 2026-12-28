@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 152">
+<clipPath id="n"><path d="M4 150 V60 A56 56 0 0 1 116 60 V150 Z"/></clipPath>
+<g clip-path="url(#n)">
+<path d="M4 150 V60 A56 56 0 0 1 116 60 V150 Z" fill="#2E3B48"/>
+<path d="M14 150 C22 118 46 104 58 84 C68 66 82 52 100 42" fill="none" stroke="#7A8B58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 108 C32 94 30 82 34 68 M62 78 C76 84 84 96 88 112" fill="none" stroke="#7A8B58" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="24" cy="130" rx="10" ry="4" fill="#7A8B58" transform="rotate(-70 24 130)"/>
+<ellipse cx="36" cy="120" rx="10" ry="4" fill="#54633C" transform="rotate(20 36 120)"/>
+<ellipse cx="50" cy="86" rx="10" ry="4" fill="#7A8B58" transform="rotate(-80 50 86)"/>
+<ellipse cx="74" cy="72" rx="10" ry="4" fill="#54633C" transform="rotate(30 74 72)"/>
+<ellipse cx="80" cy="46" rx="10" ry="4" fill="#7A8B58" transform="rotate(-70 80 46)"/>
+<ellipse cx="26" cy="88" rx="10" ry="4" fill="#54633C" transform="rotate(60 26 88)"/>
+<ellipse cx="92" cy="100" rx="10" ry="4" fill="#7A8B58" transform="rotate(40 92 100)"/>
+<ellipse cx="74" cy="94" rx="10" ry="4" fill="#54633C" transform="rotate(-20 74 94)"/>
+<ellipse cx="94" cy="56" rx="10" ry="4" fill="#7A8B58" transform="rotate(20 94 56)"/>
+<ellipse cx="34" cy="52.5" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(-90 34 52.5)"/><ellipse cx="43.035" cy="59.0643" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(-18 43.035 59.0643)"/><ellipse cx="39.584" cy="69.6857" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(54 39.584 69.6857)"/><ellipse cx="28.416" cy="69.6857" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(126 28.416 69.6857)"/><ellipse cx="24.965" cy="59.0643" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(198 24.965 59.0643)"/><circle cx="34" cy="62" r="3" fill="#C9A24A"/>
+<ellipse cx="60" cy="89.55" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(-90 60 89.55)"/><ellipse cx="69.9385" cy="96.7708" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(-18 69.9385 96.7708)"/><ellipse cx="66.1424" cy="108.454" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(54 66.1424 108.454)"/><ellipse cx="53.8576" cy="108.454" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(126 53.8576 108.454)"/><ellipse cx="50.0615" cy="96.7708" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(198 50.0615 96.7708)"/><circle cx="60" cy="100" r="3.3" fill="#C9A24A"/>
+<ellipse cx="88" cy="106.5" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(-90 88 106.5)"/><ellipse cx="97.035" cy="113.064" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(-18 97.035 113.064)"/><ellipse cx="93.584" cy="123.686" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(54 93.584 123.686)"/><ellipse cx="82.416" cy="123.686" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(126 82.416 123.686)"/><ellipse cx="78.965" cy="113.064" rx="9.5" ry="5" fill="#FFFDF6" transform="rotate(198 78.965 113.064)"/><circle cx="88" cy="116" r="3" fill="#C9A24A"/>
+<ellipse cx="70" cy="43.55" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(-90 70 43.55)"/><ellipse cx="79.9385" cy="50.7708" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(-18 79.9385 50.7708)"/><ellipse cx="76.1424" cy="62.4542" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(54 76.1424 62.4542)"/><ellipse cx="63.8576" cy="62.4542" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(126 63.8576 62.4542)"/><ellipse cx="60.0615" cy="50.7708" rx="10.45" ry="5.5" fill="#FFFDF6" transform="rotate(198 60.0615 50.7708)"/><circle cx="70" cy="54" r="3.3" fill="#C9A24A"/>
+<ellipse cx="98" cy="29.45" rx="8.55" ry="4.5" fill="#FFFDF6" transform="rotate(-90 98 29.45)"/><ellipse cx="106.132" cy="35.3579" rx="8.55" ry="4.5" fill="#FFFDF6" transform="rotate(-18 106.132 35.3579)"/><ellipse cx="103.026" cy="44.9171" rx="8.55" ry="4.5" fill="#FFFDF6" transform="rotate(54 103.026 44.9171)"/><ellipse cx="92.9744" cy="44.9171" rx="8.55" ry="4.5" fill="#FFFDF6" transform="rotate(126 92.9744 44.9171)"/><ellipse cx="89.8685" cy="35.3579" rx="8.55" ry="4.5" fill="#FFFDF6" transform="rotate(198 89.8685 35.3579)"/><circle cx="98" cy="38" r="2.7" fill="#C9A24A"/>
+<ellipse cx="28" cy="97.925" rx="8.075" ry="4.25" fill="#FFFDF6" transform="rotate(-90 28 97.925)"/><ellipse cx="35.6798" cy="103.505" rx="8.075" ry="4.25" fill="#FFFDF6" transform="rotate(-18 35.6798 103.505)"/><ellipse cx="32.7464" cy="112.533" rx="8.075" ry="4.25" fill="#FFFDF6" transform="rotate(54 32.7464 112.533)"/><ellipse cx="23.2536" cy="112.533" rx="8.075" ry="4.25" fill="#FFFDF6" transform="rotate(126 23.2536 112.533)"/><ellipse cx="20.3202" cy="103.505" rx="8.075" ry="4.25" fill="#FFFDF6" transform="rotate(198 20.3202 103.505)"/><circle cx="28" cy="106" r="2.55" fill="#C9A24A"/>
+<path d="M50.0 24.0 L50.8 27.2 L54.0 28.0 L50.8 28.8 L50.0 32.0 L49.2 28.8 L46.0 28.0 L49.2 27.2 Z" fill="#FBF6E7"/>
+<path d="M18.0 45.0 L18.6 47.4 L21.0 48.0 L18.6 48.6 L18.0 51.0 L17.4 48.6 L15.0 48.0 L17.4 47.4 Z" fill="#FBF6E7"/>
+<path d="M106.0 79.0 L106.6 81.4 L109.0 82.0 L106.6 82.6 L106.0 85.0 L105.4 82.6 L103.0 82.0 L105.4 81.4 Z" fill="#FBF6E7"/>
+</g>
+<path d="M4 150 V60 A56 56 0 0 1 116 60 V150 Z" fill="none" stroke="#96792F" stroke-width="2"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><clipPath id="tondo-a"><circle cx="60" cy="60" r="57"/></clipPath></defs>
+<circle cx="60" cy="60" r="58" fill="#FBF6E7" stroke="#96792F" stroke-width="2"/>
+<g clip-path="url(#tondo-a)">
+<circle cx="60" cy="52" r="38" fill="#E6CF8E" stroke="#96792F" stroke-width="1.2"/>
+<path d="M10 124 C14 94 38 84 60 84 C82 84 106 94 110 124 Z" fill="#7E1A23"/>
+<path d="M36 90 C44 104 76 104 84 90 L88 97 C76 113 44 113 32 97 Z" fill="#C9A24A"/>
+<ellipse cx="60" cy="58" rx="18" ry="23" fill="#9C6A45"/>
+<path d="M41 58 C41 82 53 91 60 92 C67 91 79 82 79 58 C75 69 68 70 60 70 C52 70 45 69 41 58 Z" fill="#2B211B"/>
+<path d="M54 74 q6 4 12 0" fill="none" stroke="#9C6A45" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M50 80 q3 5 6 7 M70 80 q-3 5 -6 7" fill="none" stroke="#8D8377" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M41 47 L45 16 Q60 2 75 16 L79 47 Q60 40 41 47 Z" fill="#FBF6E7" stroke="#96792F" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M41 47 L42 38 Q60 31 78 38 L79 47 Q60 40 41 47 Z M57 9 H63 V33 H57 Z" fill="#C9A24A"/>
+<path d="M48 57 q4.5 3.5 9 0 M63 57 q4.5 3.5 9 0" fill="none" stroke="#1A1411" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M60 57 V65 q-1 2 -3 1.5" fill="none" stroke="#6E472C" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M88 112 C78 104 78 95 84 95 C87 95 88 98 88 99 C88 98 89 95 92 95 C98 95 98 104 88 112 Z" fill="#D9493A" stroke="#FBF6E7" stroke-width="1"/>
+<path d="M88 95 C84 90 88 88 87 83 C92 87 93 91 88 95 Z" fill="#E6A23C"/>
+</g>
+</svg>
