@@ -1,69 +1,132 @@
 /* ===========================================================
-   AD DIEM — colloquio con l'ospite del giorno
+   AD DIEM — colloquio con le voci della stazione
    -----------------------------------------------------------
    La pagina NON contiene (e non deve contenere) la chiave API.
    Parla con un proxy Apps Script che tiene la chiave lato server
-   e decide lui il carattere dell'ospite. Vedi proxy/Codice.gs.
+   e decide lui il carattere di ogni ospite (Codice.gs).
+
+   Tutto il testo entra con textContent, mai con innerHTML:
+   quello che torna dal modello è contenuto non fidato come
+   qualunque altro input.
    =========================================================== */
 
 const CONFIG_COLLOQUIO = {
-  /* Incolla qui l'URL /exec della web app Apps Script, dopo il deploy.
-     Finché resta vuoto la sezione si presenta spenta, senza rompersi. */
-  urlProxy: "https://script.google.com/macros/s/AKfycbydd1Xu7a5S3db7eVqSJE8VcaCVUz0IDjFnDiqQzDZtb2Z3X1E7bc5yyPZeL3nUe7g1qA/exec",
+  /* L'URL /exec della web app Apps Script. */
+  urlProxy: "https://script.google.com/macros/s/AKfycbwzyqhzADmemnbC3c28Z-G_xnAK-w5WGLaTd5vPTTPPEFgBkLDc_a1N3GouPk805_8q/exec",
 
-  /* Quante domande può fare un visitatore in una visita. Serve a te,
-     non a lui: ogni scambio consuma token della tua chiave. */
+  /* Quante domande può fare un visitatore in una visita, a tutte le
+     voci insieme: ogni scambio consuma credito. */
   maxScambi: 6,
 
   lunghezzaMassimaDomanda: 400
 };
 
-const ospiteDelGiorno = OSPITI[INDICE_OGGI % OSPITI.length];
-
-/* Cronologia inviata al proxy a ogni richiesta: il modello non ha
-   memoria fra una chiamata e l'altra, il filo lo teniamo noi. */
-const cronologia = [];
+/* Il modello non ha memoria fra una chiamata e l'altra: il filo lo
+   teniamo noi, uno per ogni voce. */
+const conversazioni = {};
+let voceScelta = null;
 let scambiUsati = 0;
 let richiestaInCorso = false;
 
 const elDialogo = document.getElementById("dialogo");
-const elCampo = document.getElementById("campo-domanda");
-const elBottone = document.getElementById("btn-chiedi");
-const elContatore = document.getElementById("contatore-scambi");
+const elDomanda = document.getElementById("domanda");
+const elChiedi = document.getElementById("chiedi");
+const elContatore = document.getElementById("contatore");
 
-/* ---------- disegno del dialogo ----------
-   Tutto il testo entra con textContent, mai con innerHTML:
-   quello che torna dal modello è contenuto non fidato come
-   qualunque altro input. */
+/* ---------- le voci ---------- */
 
-function aggiungiRiga(tipo, testo) {
-  const riga = document.createElement("div");
-  riga.className = "riga-dialogo riga-dialogo--" + tipo;
+function mostraVoci(voci) {
+  const elenco = document.getElementById("voci");
+  elenco.textContent = "";
 
-  const sigla = document.createElement("div");
-  sigla.className = "sigla";
-  /* ℣ = versetto (chi domanda) · ℞ = responsorio (chi risponde) */
-  if (tipo === "domanda") {
-    sigla.textContent = "℣";
-  } else if (tipo === "errore") {
-    sigla.textContent = "!";
-  } else {
-    sigla.textContent = "℞";
-  }
-  sigla.setAttribute("aria-hidden", "true");
+  voci.forEach(function (voce) {
+    const ospite = OSPITI.find(function (o) { return o.id === voce.id; });
+    const riga = document.createElement("li");
 
-  const paragrafo = document.createElement("p");
-  paragrafo.className = "testo-dialogo";
-  paragrafo.textContent = testo;
+    const testa = document.createElement("div");
+    testa.className = "voce-testa";
+    const medaglione = document.createElement("img");
+    medaglione.src = "img/voci/" + voce.id + ".svg";
+    medaglione.alt = voce.alt;
+    const chi = document.createElement("div");
+    chi.appendChild(paragrafo("voce-nome", voce.breve));
+    chi.appendChild(paragrafo("voce-epoca", ospite.epoca));
+    testa.appendChild(medaglione);
+    testa.appendChild(chi);
 
-  riga.appendChild(sigla);
-  riga.appendChild(paragrafo);
-  elDialogo.appendChild(riga);
-  return riga;
+    const bottone = document.createElement("button");
+    bottone.type = "button";
+    bottone.className = "bottone";
+    bottone.dataset.voce = voce.id;
+    bottone.dataset.breve = voce.breve;
+
+    riga.appendChild(testa);
+    riga.appendChild(paragrafo("voce-riga", voce.riga));
+    riga.appendChild(bottone);
+    elenco.appendChild(riga);
+  });
+
+  scegliVoce(voci[0].id);
 }
 
-function aggiornaContatore() {
+function paragrafo(classe, testo) {
+  const p = document.createElement("p");
+  p.className = classe;
+  p.textContent = testo;
+  return p;
+}
+
+function scegliVoce(id) {
+  voceScelta = OSPITI.find(function (o) { return o.id === id; });
+  if (!conversazioni[id]) conversazioni[id] = { cronologia: [], righe: [] };
+
+  document.querySelectorAll("#voci [data-voce]").forEach(function (bottone) {
+    const scelta = bottone.dataset.voce === id;
+    bottone.setAttribute("aria-pressed", String(scelta));
+    bottone.textContent = scelta ? "In colloquio" : "Parla con " + bottone.dataset.breve;
+  });
+
+  document.getElementById("colloquio-nome").textContent = voceScelta.nome;
+  document.getElementById("colloquio-chi").textContent = voceScelta.presentazione;
+  disegnaDialogo();
+}
+
+/* Vale per le voci della stazione e per Benedetto, all'ingresso. */
+document.addEventListener("click", function (evento) {
+  const bottone = evento.target.closest("[data-voce]");
+  if (!bottone) return;
+  scegliVoce(bottone.dataset.voce);
+  document.getElementById("colloquio").scrollIntoView();
+  elDomanda.focus({ preventScroll: true });
+});
+
+/* ---------- disegno del dialogo ---------- */
+
+/* ℣ = versetto (chi domanda), ℞ = responsorio (chi risponde) */
+const SIGLE = { domanda: "℣", risposta: "℞", attesa: "℞", errore: "!" };
+
+function disegnaDialogo() {
+  elDialogo.textContent = "";
+  conversazioni[voceScelta.id].righe.forEach(function (riga) {
+    const blocco = document.createElement("div");
+    blocco.className = "riga-dialogo riga-dialogo--" + riga.tipo;
+    const sigla = document.createElement("span");
+    sigla.className = "sigla";
+    sigla.textContent = SIGLE[riga.tipo];
+    sigla.setAttribute("aria-hidden", "true");
+    blocco.appendChild(sigla);
+    blocco.appendChild(paragrafo("", riga.testo));
+    elDialogo.appendChild(blocco);
+  });
+  aggiornaComandi();
+}
+
+function aggiornaComandi() {
   const rimasti = CONFIG_COLLOQUIO.maxScambi - scambiUsati;
+  const bloccato = richiestaInCorso || rimasti <= 0;
+  elDomanda.disabled = bloccato;
+  elChiedi.disabled = bloccato;
+
   if (rimasti <= 0) {
     elContatore.textContent = "Colloquio concluso. Ricarica la pagina per ricominciare.";
   } else if (rimasti === 1) {
@@ -73,15 +136,9 @@ function aggiornaContatore() {
   }
 }
 
-function bloccaComposizione(motivo) {
-  elCampo.disabled = true;
-  elBottone.disabled = true;
-  if (motivo) elContatore.textContent = motivo;
-}
-
 /* ---------- chiamata al proxy ---------- */
 
-async function interroga(testoDomanda) {
+async function interroga(voce, domanda) {
   const risposta = await fetch(CONFIG_COLLOQUIO.urlProxy, {
     method: "POST",
     /* text/plain di proposito: evita il preflight OPTIONS, che le
@@ -89,95 +146,67 @@ async function interroga(testoDomanda) {
        arriva integro in e.postData.contents. */
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
-      ospite: ospiteDelGiorno.id,
-      messaggi: cronologia.concat([{ ruolo: "utente", testo: testoDomanda }])
+      ospite: voce.id,
+      messaggi: conversazioni[voce.id].cronologia.concat([{ ruolo: "utente", testo: domanda }])
     })
   });
-
-  if (!risposta.ok) {
-    throw new Error("Il proxy ha risposto con codice " + risposta.status + ".");
-  }
-
-  const dati = await risposta.json();
-  if (!dati.ok) {
-    throw new Error(dati.errore || "Il proxy ha rifiutato la richiesta.");
-  }
-  return dati.testo;
+  return risposta.json();
 }
 
-/* ---------- invio di una domanda ---------- */
-
 async function chiedi() {
+  const domanda = elDomanda.value.trim();
   if (richiestaInCorso) return;
-
-  const testoDomanda = elCampo.value.trim();
-  if (!testoDomanda) {
-    elCampo.focus();
+  if (!domanda) {
+    elDomanda.focus();
     return;
   }
-  if (testoDomanda.length > CONFIG_COLLOQUIO.lunghezzaMassimaDomanda) {
-    aggiungiRiga("errore", "Domanda troppo lunga: stai sotto i " +
-      CONFIG_COLLOQUIO.lunghezzaMassimaDomanda + " caratteri.");
+
+  /* La risposta torna dopo qualche secondo: nel frattempo si può essere
+     passati a un'altra voce, quindi si annota a chi era la domanda. */
+  const voce = voceScelta;
+  const conversazione = conversazioni[voce.id];
+
+  if (domanda.length > CONFIG_COLLOQUIO.lunghezzaMassimaDomanda) {
+    conversazione.righe.push({ tipo: "errore", testo: "Domanda troppo lunga: stai sotto i " +
+      CONFIG_COLLOQUIO.lunghezzaMassimaDomanda + " caratteri." });
+    disegnaDialogo();
     return;
   }
 
   richiestaInCorso = true;
-  elCampo.value = "";
-  elCampo.disabled = true;
-  elBottone.disabled = true;
+  elDomanda.value = "";
+  const attesa = { tipo: "attesa", testo: voce.nome + " sta pensando…" };
+  conversazione.righe.push({ tipo: "domanda", testo: domanda }, attesa);
+  disegnaDialogo();
 
-  aggiungiRiga("domanda", testoDomanda);
-  const rigaAttesa = aggiungiRiga("attesa", ospiteDelGiorno.nome + " sta pensando…");
-
+  let esito;
   try {
-    const testoRisposta = await interroga(testoDomanda);
-
-    rigaAttesa.remove();
-    aggiungiRiga("risposta", testoRisposta);
-
-    cronologia.push({ ruolo: "utente", testo: testoDomanda });
-    cronologia.push({ ruolo: "ospite", testo: testoRisposta });
-
-    scambiUsati += 1;
-    if (scambiUsati >= CONFIG_COLLOQUIO.maxScambi) {
-      bloccaComposizione("Colloquio concluso. Ricarica la pagina per ricominciare.");
-    } else {
-      elCampo.disabled = false;
-      elBottone.disabled = false;
-      aggiornaContatore();
-      elCampo.focus();
-    }
+    esito = await interroga(voce, domanda);
   } catch (errore) {
-    rigaAttesa.remove();
-    aggiungiRiga("errore", "La domanda non è arrivata a destinazione. " +
-      errore.message + " Riprova fra un momento.");
-    elCampo.value = testoDomanda;
-    elCampo.disabled = false;
-    elBottone.disabled = false;
-  } finally {
-    richiestaInCorso = false;
+    esito = { ok: false, errore: "La domanda non è arrivata. Riprova fra un momento." };
   }
+
+  conversazione.righe.splice(conversazione.righe.indexOf(attesa), 1);
+  if (esito.ok) {
+    conversazione.righe.push({ tipo: "risposta", testo: esito.testo });
+    conversazione.cronologia.push({ ruolo: "utente", testo: domanda }, { ruolo: "ospite", testo: esito.testo });
+    scambiUsati += 1;
+  } else {
+    conversazione.righe.push({ tipo: "errore", testo: esito.errore || "Il colloquio non risponde. Riprova più tardi." });
+    if (voceScelta === voce) elDomanda.value = domanda;
+  }
+
+  richiestaInCorso = false;
+  disegnaDialogo();
+  if (!elDomanda.disabled) elDomanda.focus({ preventScroll: true });
 }
 
-/* ---------- avvio della sezione ---------- */
+elChiedi.addEventListener("click", chiedi);
 
-document.getElementById("ospite-nome").textContent = ospiteDelGiorno.nome;
-document.getElementById("ospite-epoca").textContent = ospiteDelGiorno.epoca;
-document.getElementById("ospite-presentazione").textContent = ospiteDelGiorno.presentazione;
-
-if (!CONFIG_COLLOQUIO.urlProxy) {
-  bloccaComposizione("");
-  aggiungiRiga("errore",
-    "Il colloquio non è ancora collegato. Serve l'URL della web app Apps Script " +
-    "in CONFIG_COLLOQUIO.urlProxy, dentro js/colloquio.js. Le istruzioni sono nel README.");
-} else {
-  aggiornaContatore();
-  elBottone.addEventListener("click", chiedi);
-  /* Invio manda la domanda, Maiusc+Invio va a capo. */
-  elCampo.addEventListener("keydown", function (evento) {
-    if (evento.key === "Enter" && !evento.shiftKey) {
-      evento.preventDefault();
-      chiedi();
-    }
-  });
-}
+/* Invio manda la domanda, Maiusc+Invio va a capo. */
+elDomanda.addEventListener("keydown", function (evento) {
+  if (evento.key === "Enter" && !evento.shiftKey) {
+    evento.preventDefault();
+    chiedi();
+  }
+});
