@@ -13,6 +13,8 @@
      contro    Sed contra: l'obiezione
      sponda    Da un'altra sponda: come lo dicono altrove
      domanda   quella personale, che apre il Respondeo
+     lettera   facoltativa: quella che apre il percorso, solo nella
+               prima. `inizio` si vede sempre, `testo` si ripiega
      alberto   il pensiero di Alberto; se è vuoto, il riquadro
                non compare
      voci      chi parla nel colloquio: l'id è quello di OSPITI
@@ -29,6 +31,22 @@ const STAZIONI = [
     numero: 1,
     nome: "Il cielo",
     dal: "2027-01-06",
+    lettera: {
+      inizio: "Cari amici,\nmi sono sempre chiesto quale distanza separi una stella da un bambino.",
+      testo: "I Magi hanno percorso quella distanza. Hanno cominciato interrogando il cielo e hanno concluso il loro viaggio chinandosi davanti al bimbo di Betlemme.\n" +
+        "A me affascina il compito che Olivier Messiaen affida all'interprete nel secondo dei suoi *Vingt Regards sur l'Enfant-Jésus*, venti sguardi sul Bambino. Questa volta è la stella che guarda. Come si suona lo sguardo di una stella?\n" +
+        "Anche la musica è uno dei luoghi nei quali mi accade di cercare Dio.\n" +
+        "Come è accaduto che l'uomo, contemplando il cielo, abbia cominciato a dare del Tu al mistero?\n" +
+        "È da questa domanda che vorrei partire per un viaggio da compiere insieme a voi, fino al primo settembre, quando lascerò la cattedra.\n" +
+        "Ho pensato di affidare questa ricerca a un diario. E mi sono ricordato che uno dei libri più straordinari sulla ricerca di Dio, i *Pensieri* di Pascal, è nato dalle carte che i familiari e gli amici raccolsero dopo la sua morte.\n" +
+        "Ai miei amici vorrei chiedere qualcosa di più. Di scrivere insieme a me queste pagine.\n" +
+        "Ho preparato dodici soste, raccolto qualche libro, qualche immagine, un po' di musica e molte domande.\n" +
+        "Ai venti sguardi di Messiaen vorrei aggiungerne un ventunesimo.\n" +
+        "Il vostro.\n" +
+        "Alberto",
+      ascolto: { nome: "Ascolta la stella", url: "https://www.youtube.com/watch?v=xLf98HyHqtg" }
+    },
+
     quaestio: "Si può essere grati di esistere senza avere nessuno da ringraziare?",
 
     via: "I Magi vedono una stella e si mettono in viaggio. Francesco d'Assisi guarda il sole e lo chiama fratello. Agostino interroga il cielo, la luna, le stelle. Gli rispondono che il Dio che cerca ha fatto anche loro. Come si passa dalla luce di una stella al desiderio di ringraziare chi l'ha accesa?",

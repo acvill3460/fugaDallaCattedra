@@ -372,6 +372,22 @@ textarea:disabled { opacity: 0.6; }
 .riquadro { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--riga); }
 .minuto { font-size: 18px; line-height: 1.42; }
 
+/* La lettera: in alto la stella, in basso il bambino. Il filo d'oro fra i
+   due è la distanza da percorrere, e si allunga aprendo la lettera. */
+.lettera { position: relative; margin-bottom: 44px; padding-left: 80px; }
+.lettera::before {
+  content: "";
+  position: absolute;
+  left: 27px; top: 60px; bottom: 50px;
+  border-left: 2px dotted var(--oro);
+}
+.lettera-stella { position: absolute; left: 0; top: 0; }
+.lettera-bambino { position: absolute; left: 0; bottom: 0; }
+.lettera p { margin-top: 12px; font-size: 19px; line-height: 1.45; }
+.lettera h3 + div p:first-child { margin-top: 6px; }
+.lettera .bottone { margin-top: 16px; }
+.lettera .collegamento { margin-top: 6px; }
+
 .g-oggi .pensiero { margin-top: 6px; font-size: 28px; line-height: 1.32; text-wrap: pretty; }
 .g-oggi .pensiero-traduzione { margin-top: 6px; font-size: 20px; color: var(--tenue); }
 .g-oggi .servizio { margin-top: 8px; font-size: 15px; }
@@ -500,6 +516,9 @@ textarea:disabled { opacity: 0.6; }
   /* Tre settimane, tre righe: ogni stazione comincia di mercoledì. */
   .passi { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; }
   .scheda-passo { padding: 24px 20px; }
+  .lettera { padding-left: 60px; }
+  .lettera::before { left: 21px; top: 50px; bottom: 42px; }
+  .lettera img { width: 44px; height: auto; }
   .righe li { grid-template-columns: minmax(0, 1fr); }
   .righe p { grid-column: 1; }
 }

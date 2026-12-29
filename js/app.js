@@ -92,6 +92,14 @@ function scriviTesto(elemento, testo) {
   });
 }
 
+/* Un paragrafo per ogni riga del testo. */
+function scriviCapoversi(elemento, testo) {
+  elemento.textContent = "";
+  testo.split("\n").forEach(function (riga) {
+    elemento.appendChild(crea("p", "", riga));
+  });
+}
+
 function creaLink(testo, url) {
   const link = crea("a", "", testo);
   link.href = url;
@@ -265,6 +273,7 @@ function mostraStazione() {
   el("riquadro-alberto").hidden = !stazione.alberto;
   scriviTesto(el("testo-alberto"), stazione.alberto || "");
 
+  mostraLettera();
   mostraPensiero();
   mostraOpera();
   mostraMusica();
@@ -272,6 +281,30 @@ function mostraStazione() {
   mostraVoci(stazione.voci);
   mostraAmici(stazione.numero);
 }
+
+/* La lettera che apre il percorso. È intera la prima volta, poi resta
+   ripiegata alle prime righe: chi torna ogni giorno la ritrova, ma non se
+   la vede sempre davanti. */
+function mostraLettera() {
+  const lettera = stazione.lettera;
+  el("lettera").hidden = !lettera;
+  if (!lettera) return;
+  scriviCapoversi(el("lettera-inizio"), lettera.inizio);
+  scriviCapoversi(el("lettera-testo"), lettera.testo);
+  impostaAscolto("lettera-ascolto", lettera.ascolto);
+  piegaLettera(leggiMemoria().lettera === "letta");
+  ricorda("lettera", "letta");
+}
+
+function piegaLettera(piegata) {
+  el("lettera-seguito").hidden = piegata;
+  el("lettera-piega").textContent = piegata ? "Continua a leggere" : "Ripiega la lettera";
+  el("lettera-piega").setAttribute("aria-expanded", String(!piegata));
+}
+
+el("lettera-piega").addEventListener("click", function () {
+  piegaLettera(!el("lettera-seguito").hidden);
+});
 
 /* Una frase al giorno, a rotazione, se il passo di oggi non porta la sua. */
 function mostraPensiero() {
