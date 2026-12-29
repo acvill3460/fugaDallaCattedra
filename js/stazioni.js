@@ -37,7 +37,7 @@ const STAZIONI = [
         "A me affascina il compito che Olivier Messiaen affida all'interprete nel secondo dei suoi *Vingt Regards sur l'Enfant-Jésus*, venti sguardi sul Bambino. Questa volta è la stella che guarda. Come si suona lo sguardo di una stella?\n" +
         "Anche la musica è uno dei luoghi nei quali mi accade di cercare Dio.\n" +
         "Come è accaduto che l'uomo, contemplando il cielo, abbia cominciato a dare del Tu al mistero?\n" +
-        "È da questa domanda che vorrei partire per un viaggio da compiere insieme a voi, fino al primo settembre, quando lascerò la cattedra.\n" +
+        "È da questa domanda che vorrei partire per un viaggio da compiere insieme a voi, fino al primo settembre, quando avrò finito di spiegare.\n" +
         "Ho pensato di affidare questa ricerca a un diario. E mi sono ricordato che uno dei libri più straordinari sulla ricerca di Dio, i *Pensieri* di Pascal, è nato dalle carte che i familiari e gli amici raccolsero dopo la sua morte.\n" +
         "Ai miei amici vorrei chiedere qualcosa di più. Di scrivere insieme a me queste pagine.\n" +
         "Ho preparato dodici soste, raccolto qualche libro, qualche immagine, un po' di musica e molte domande.\n" +
