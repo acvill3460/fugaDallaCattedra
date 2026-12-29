@@ -1,12 +1,13 @@
 /* ===========================================================
    AD DIEM — contenuti
-   I pensieri del giorno e gli ospiti del colloquio. Le stazioni
-   stanno in stazioni.js, i santi e i giusti in passi.js, le opere
-   in opere.js. Nessuna logica qui dentro.
+   I pensieri del giorno, le risposte del filo e gli ospiti del
+   colloquio. Le stazioni stanno in stazioni.js, i santi e i giusti
+   in passi.js, le opere in opere.js. Nessuna logica qui dentro.
    =========================================================== */
 
 /* ---------- pensieri del giorno ----------
    Si comincia dal primo il 6 gennaio 2027, e poi uno al giorno.
+   Il giorno in cui il passo ha una sua `frase` (passi.js) vale quella.
    `traduzione` serve solo alle frasi latine. */
 
 const FRASI = [
@@ -76,6 +77,23 @@ const FRASI = [
   { testo: "L'educazione è cosa del cuore.", autore: "Giovanni Bosco" }
 ];
 
+
+/* ---------- le risposte del filo ----------
+   Un Tu o un principio? A ogni stazione se ne possono scegliere più
+   d'una, e cambiarle. L'ordine non è una classifica.
+     id      resta nella memoria del browser di chi visita: non cambiarlo
+     frase   quella che si sceglie, e che arriva nel foglio di Alberto
+     breve   quella che compare sul filo, sotto la stazione */
+
+const RISPOSTE = [
+  { id: "tu", frase: "Ti riconosco come un Tu.", breve: "un Tu" },
+  { id: "fondamento", frase: "Ti cerco come fondamento di tutte le cose.", breve: "il fondamento" },
+  { id: "parole", frase: "Ogni parola mi sembra insufficiente.", breve: "oltre le parole" },
+  { id: "energia", frase: "È un ordine, un'energia: non credo che mi ascolti.", breve: "un'energia" },
+  { id: "senza", frase: "Non sento il bisogno di un Dio.", breve: "nessun bisogno" },
+  { id: "nonso", frase: "Non lo so.", breve: "non lo so" },
+  { id: "taccio", frase: "Oggi preferisco tacere.", breve: "silenzio" }
+];
 
 /* ---------- ospiti del colloquio ----------
    ATTENZIONE: qui c'è solo ciò che serve a disegnare la pagina.

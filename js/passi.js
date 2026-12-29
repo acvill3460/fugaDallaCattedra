@@ -11,6 +11,10 @@
        disegno (file dentro img/passi/), alt (che cosa si vede),
        fonti (da dove vengono data e fatti)
      }
+   Se il pensiero o l'opera che toccherebbero a quel giorno stonano
+   accanto alla persona, si aggiungono anche:
+       frase   { testo, autore }, al posto del pensiero del giorno
+       opera   nome del file, preso da opere.js
    Un passo senza fonte non si pubblica.
    Fra *asterischi* il testo diventa corsivo.
    =========================================================== */
@@ -85,7 +89,14 @@ const PASSI = {
     perche: "Morì l'11 gennaio 2010, a cento anni. Dal 1972 è Giusta tra le Nazioni.",
     disegno: "miep-gies.svg",
     alt: "Un diario dalla copertina a quadri rossi, con alcuni fogli sciolti",
-    fonti: [{ nome: "Casa di Anne Frank", url: "https://www.annefrank.org/en/about-us/news-and-press/news/2010/1/11/miep-gies-overleden/" }]
+    frase: {
+      testo: "In quei giorni bui della guerra non siamo rimasti a guardare. Abbiamo teso una mano, abbiamo messo in gioco la vita.",
+      autore: "Miep Gies, intervista del 1992, Casa di Anne Frank"
+    },
+    fonti: [
+      { nome: "Casa di Anne Frank", url: "https://www.annefrank.org/en/about-us/news-and-press/news/2010/1/11/miep-gies-overleden/" },
+      { nome: "intervista del 1992", url: "https://www.annefrank.org/en/anne-frank/go-in-depth/miep-gies-about-helping-people-hiding/" }
+    ]
   },
 
   "2027-01-12": {
@@ -131,9 +142,15 @@ const PASSI = {
     perche: "Nacque il 15 gennaio 1914.",
     disegno: "etty-hillesum.svg",
     alt: "Un ramo di gelsomino bianco nella notte",
+    frase: {
+      testo: "M'immagino che certe persone preghino con gli occhi rivolti al cielo: esse cercano Dio fuori di sé. Ce ne sono altre che chinano il capo nascondendolo fra le mani, credo che cerchino Dio dentro di sé.",
+      autore: "Etty Hillesum, Diario, 26 agosto 1941, traduzione di Chiara Passanti"
+    },
+    opera: "san-marco-genesi.jpg",
     fonti: [
       { nome: "La Civiltà Cattolica", url: "https://laciviltacattolica.it/articolo/un-ritratto-di-etty-hillesum-a-centanni-dalla-nascita" },
-      { nome: "Benedetto XVI, 13 febbraio 2013", url: "https://www.vatican.va/content/benedict-xvi/it/audiences/2013/documents/hf_ben-xvi_aud_20130213.html" }
+      { nome: "Benedetto XVI, 13 febbraio 2013", url: "https://www.vatican.va/content/benedict-xvi/it/audiences/2013/documents/hf_ben-xvi_aud_20130213.html" },
+      { nome: "la rivista «DEP»", url: "https://www.unive.it/pag/fileadmin/user_upload/dipartimenti/DSLCC/documenti/DEP/numeri/n21/3_Adinolfi-rev.pdf" }
     ]
   },
 
@@ -193,7 +210,14 @@ const PASSI = {
     perche: "Morì il 20 gennaio 1988.",
     disegno: "ghaffar-khan.svg",
     alt: "Una camicia rossa davanti alle montagne",
-    fonti: [{ nome: "New World Encyclopedia", url: "https://www.newworldencyclopedia.org/entry/Khan_Abdul_Ghaffar_Khan" }]
+    frase: {
+      testo: "Dio non ha bisogno di essere servito, ma servire le sue creature è servire lui: prometto di servire l'umanità nel nome di Dio.",
+      autore: "Giuramento dei Servi di Dio, il movimento di Abdul Ghaffar Khan"
+    },
+    fonti: [
+      { nome: "New World Encyclopedia", url: "https://www.newworldencyclopedia.org/entry/Khan_Abdul_Ghaffar_Khan" },
+      { nome: "Cambridge University Press", url: "https://www.cambridge.org/core/product/6FDADE0908E4126E5DAD447DB590305E/core-reader" }
+    ]
   },
 
   "2027-01-21": {

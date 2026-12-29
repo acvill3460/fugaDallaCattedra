@@ -1,11 +1,12 @@
 /* ===========================================================
    AD DIEM — i pensieri degli amici
    -----------------------------------------------------------
-   Chi visita può lasciare un pensiero in fondo alla stazione.
-   Lo riceve lo stesso proxy del colloquio (Codice.gs), che lo
-   scrive nel foglio di Alberto. Qui tornano solo i pensieri con
-   il consenso di chi scrive E la spunta di Alberto: il controllo
-   lo fa il proxy, non la pagina.
+   Chi visita può lasciare un pensiero in fondo alla stazione,
+   le risposte che ha scelto, o tutt'e due. Li riceve lo stesso
+   proxy del colloquio (Codice.gs), che li scrive nel foglio di
+   Alberto. Qui tornano solo i pensieri con il consenso di chi
+   scrive E la spunta di Alberto: il controllo lo fa il proxy,
+   non la pagina.
    =========================================================== */
 
 /* ---------- nel margine ---------- */
@@ -44,9 +45,11 @@ const elLascia = document.getElementById("lascia");
 const elEsito = document.getElementById("esito");
 
 async function lasciaPensiero() {
+  const numero = stazione.numero;
   const testo = elPensiero.value.trim();
-  if (!testo) {
-    elEsito.textContent = "Prima scrivi qualcosa.";
+  const risposte = risposteScelte();
+  if (!testo && !risposte.length) {
+    elEsito.textContent = "Prima scrivi qualcosa, o scegli una frase.";
     elPensiero.focus();
     return;
   }
@@ -62,10 +65,15 @@ async function lasciaPensiero() {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         pensiero: testo,
+        risposte: leggiRisposte(risposte, "frase"),
         firma: elFirma.value.trim(),
-        stazione: stazione.numero,
-        filo: Number(document.getElementById("filo").value),
-        consenso: document.getElementById("consenso").checked
+        stazione: numero,
+        /* Tre permessi distinti: darne uno non vuol dire dare gli altri. */
+        consensi: {
+          pagina: document.getElementById("consenso-pagina").checked,
+          ia: document.getElementById("consenso-ia").checked,
+          libro: document.getElementById("consenso-libro").checked
+        }
       })
     });
     esito = await risposta.json();
@@ -74,7 +82,8 @@ async function lasciaPensiero() {
   }
 
   if (esito.ok) {
-    elEsito.textContent = "Arrivato, grazie.";
+    aggiungiRiga(numero, { giorno: oggi, risposte: risposte, pensiero: testo });
+    elEsito.textContent = esito.testo || "Arrivato, grazie.";
   } else {
     elEsito.textContent = esito.errore || "Non è partito. Riprova fra un momento: il testo resta qui.";
     elLascia.disabled = false;

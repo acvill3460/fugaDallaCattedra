@@ -34,10 +34,9 @@
 <!-- ============ IL CAMMINO: stazioni e passi ============ -->
 <section class="cammino" id="cammino" aria-label="Il cammino">
   <div class="colonna">
-    <p class="guida"><i>Un Tu o un principio?</i> A ogni stazione la stessa domanda. Il filo sale verso il Tu o scende verso il principio, secondo le tue risposte.</p>
+    <p class="guida"><i>Un Tu o un principio?</i> A ogni stazione la stessa domanda. Il filo porta le tue risposte, tutte alla stessa altezza.</p>
     <div class="scorri" id="scorri-filo">
       <div class="filo">
-        <svg class="filo-linea" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><polyline id="filo-linea" vector-effect="non-scaling-stroke"/></svg>
         <ol class="stazioni" id="stazioni"></ol>
       </div>
     </div>
@@ -72,6 +71,7 @@
   <article class="foglio">
     <p class="servizio stazione-quando" id="stazione-quando"></p>
     <h2 class="stazione-nome" id="stazione-nome"></h2>
+    <p class="quaestio" id="stazione-quaestio"></p>
 
     <div class="glossa">
       <section class="g-oggi">
@@ -149,20 +149,35 @@
   <h2 id="respondeo-titolo" lang="la">Respondeo</h2>
   <p class="respondeo-invito">Qui il maestro darebbe la sua risposta. La cattedra è vuota: tocca a te.</p>
 
-  <label for="filo" id="domanda-stazione"></label>
-  <input id="filo" type="range" min="0" max="100" value="50">
-  <div class="estremi"><span>un Tu</span><output id="verso" for="filo"></output><span>un principio</span></div>
+  <div class="righe" id="riquadro-righe" hidden>
+    <h3 class="rubrica">Le tue righe</h3>
+    <ol id="righe"></ol>
+  </div>
 
-  <label for="pensiero">Il tuo pensiero, se vuoi lasciarlo</label>
+  <label class="respondeo-domanda" for="pensiero" id="domanda-stazione"></label>
   <textarea id="pensiero" rows="4" maxlength="600"></textarea>
+
+  <fieldset>
+    <legend><i>Un Tu o un principio?</i> Oggi risponderei così. Puoi scegliere più di una frase, e cambiare idea.</legend>
+    <div class="risposte" id="risposte"></div>
+  </fieldset>
+
   <label class="etichetta-firma" for="firma">Firma, anche solo un'iniziale</label>
   <input id="firma" type="text" maxlength="40" autocomplete="off">
-  <label class="consenso"><input id="consenso" type="checkbox"> <span>Può comparire su questa pagina, con la mia firma</span></label>
+
+  <fieldset class="consensi">
+    <legend>Che cosa può farne Alberto</legend>
+    <label class="consenso"><input id="consenso-pagina" type="checkbox"> <span>Può comparire su questa pagina, con la mia firma.</span></label>
+    <label class="consenso"><input id="consenso-ia" type="checkbox"> <span>Può leggerlo Claude, l'IA di Anthropic, per accostarlo ad altri testi.</span></label>
+    <label class="consenso"><input id="consenso-libro" type="checkbox"> <span>Può entrare nel libro che farà a settembre, con la mia firma.</span></label>
+  </fieldset>
+
   <div class="riga-azioni">
     <span class="servizio" id="esito" role="status"></span>
     <button type="button" class="bottone-pieno" id="lascia">Lascia il pensiero</button>
   </div>
-  <p class="servizio">Arriva ad Alberto, in un suo foglio privato. Se lo permetti, compare nel margine dopo che lui l'ha letto. Per toglierlo basta chiederglielo.</p>
+  <p class="servizio">Arriva ad Alberto, in un suo foglio privato, e senza spunte resta lì. Niente compare prima che lui l'abbia letto. Per toglierlo basta chiederglielo.</p>
+  <p class="servizio">Le tue righe e le tue risposte restano anche su questo dispositivo. Se non è tuo, <button type="button" class="collegamento" id="dimentica">cancella tutto</button>.</p>
 </section>
 
 <noscript><p class="colonna">Per vedere il cammino serve JavaScript.</p></noscript>

@@ -106,7 +106,7 @@ function impostaAscolto(id, ascolto) {
 }
 
 /* ---------- memoria di chi visita ----------
-   La posizione sul filo e la bozza del pensiero restano nel suo
+   Le risposte, la bozza e le righe già scritte restano nel suo
    browser: partono solo con "Lascia il pensiero". localStorage può
    mancare (navigazione privata, dati bloccati): la pagina funziona
    lo stesso, solo che al ritorno non ricorda. */
@@ -119,7 +119,7 @@ function leggiMemoria() {
   }
 }
 
-/* ricorda(1, { filo: 30 }) per una stazione, ricorda("firma", "M.") per tutte. */
+/* ricorda(1, { pensiero: "…" }) per una stazione, ricorda("firma", "M.") per tutte. */
 function ricorda(chiave, valore) {
   const memoria = leggiMemoria();
   memoria[chiave] = typeof valore === "string" ? valore : Object.assign({}, memoria[chiave], valore);
@@ -154,11 +154,8 @@ function stazioneAperta(data) {
   return aperte.length ? aperte[aperte.length - 1] : null;
 }
 
-/* Altezza del nodo sul filo: in alto un Tu (0), in basso un principio (100). */
-function altezzaNodo(valore) {
-  return 14 + valore * 0.36;
-}
-
+/* Il filo passa per tutti alla stessa altezza: si fa pieno dove c'è una
+   risposta, qualunque sia, e la scrive sotto la stazione. */
 function mostraFilo() {
   const memoria = leggiMemoria();
   const elenco = el("stazioni");
@@ -169,9 +166,7 @@ function mostraFilo() {
     const corrente = s === stazione;
     const voce = crea("li", corrente ? "corrente" : aperta ? "aperta" : "");
 
-    const nodo = crea("span", "nodo");
-    nodo.dataset.stazione = s.numero;
-    voce.appendChild(nodo);
+    voce.appendChild(crea("span", "nodo"));
 
     const contenuto = aperta ? crea("button") : voce;
     if (aperta) {
@@ -182,23 +177,14 @@ function mostraFilo() {
     }
     contenuto.appendChild(crea("span", "quando", scriviData(s.dal, { day: "numeric", month: "short" })));
     contenuto.appendChild(crea("span", "nome", s.nome));
+
+    const risposte = leggiRisposte((memoria[s.numero] || {}).risposte, "breve");
+    if (risposte.length) {
+      voce.classList.add("risposta-data");
+      contenuto.appendChild(crea("span", "breve", risposte.join(", ")));
+    }
     elenco.appendChild(voce);
   });
-
-  STAZIONI.forEach(function (s) {
-    const salvata = memoria[s.numero];
-    spostaNodo(s.numero, salvata && typeof salvata.filo === "number" ? salvata.filo : 50);
-  });
-}
-
-function spostaNodo(numero, valore) {
-  document.querySelector('.nodo[data-stazione="' + numero + '"]').style.top = altezzaNodo(valore) + "px";
-
-  const punti = STAZIONI.map(function (s, i) {
-    const nodo = document.querySelector('.nodo[data-stazione="' + s.numero + '"]');
-    return (i * 100 + 50) + "," + (parseFloat(nodo.style.top) || altezzaNodo(50));
-  });
-  el("filo-linea").setAttribute("points", punti.join(" "));
 }
 
 function apriStazione(scelta) {
@@ -271,6 +257,7 @@ function mostraStazione() {
   const fine = dataDaNumero(numeroGiorno(stazione.dal) + GIORNI_PER_STAZIONE - 1);
   el("stazione-quando").textContent = "Stazione " + stazione.numero + ", " + periodo(stazione.dal, fine);
   el("stazione-nome").textContent = stazione.nome;
+  el("stazione-quaestio").textContent = stazione.quaestio || "";
 
   scriviTesto(el("testo-via"), stazione.via);
   scriviTesto(el("testo-contro"), stazione.contro);
@@ -286,9 +273,11 @@ function mostraStazione() {
   mostraAmici(stazione.numero);
 }
 
+/* Una frase al giorno, a rotazione, se il passo di oggi non porta la sua. */
 function mostraPensiero() {
   const trascorsi = numeroGiorno(oggi) - numeroGiorno(STAZIONI[0].dal);
-  const frase = FRASI[((trascorsi % FRASI.length) + FRASI.length) % FRASI.length];
+  const passo = PASSI[oggi] || {};
+  const frase = passo.frase || FRASI[((trascorsi % FRASI.length) + FRASI.length) % FRASI.length];
   el("pensiero-testo").textContent = frase.testo;
   el("pensiero-testo").lang = frase.traduzione ? "la" : "it";
   el("pensiero-traduzione").textContent = frase.traduzione || "";
@@ -296,11 +285,13 @@ function mostraPensiero() {
   el("pensiero-autore").textContent = frase.autore;
 }
 
-/* Le opere della stazione si alternano lungo le tre settimane. */
+/* Le opere della stazione si alternano lungo le tre settimane, se il
+   passo di oggi non ne chiede una sua. */
 function mostraOpera() {
   const passati = numeroGiorno(oggi) - numeroGiorno(stazione.dal);
   const durata = Math.floor(GIORNI_PER_STAZIONE / stazione.opere.length);
-  const file = stazione.opere[Math.floor(passati / durata) % stazione.opere.length];
+  const passo = PASSI[oggi] || {};
+  const file = passo.opera || stazione.opere[Math.floor(passati / durata) % stazione.opere.length];
   const opera = OPERE.find(function (o) { return o.file === file; });
 
   const cornice = el("opera");
@@ -342,41 +333,137 @@ function mostraFonti() {
   });
 }
 
-/* ---------- Respondeo ---------- */
-
-function descriviVerso(valore) {
-  if (valore < 35) return "qualcuno che ascolta";
-  if (valore > 65) return "qualcosa che regge il mondo";
-  return "non lo so dire";
-}
+/* ---------- Respondeo ----------
+   Di ogni stazione il browser ricorda:
+     pensiero   la bozza, finché non parte
+     risposte   gli id scelti adesso, da RISPOSTE in contenuti.js
+     giorno     quando sono stati scelti
+     righe      quelle di prima: { giorno, risposte, pensiero }
+   Una riga già scritta non si tocca più: chi cambia idea ne aggiunge
+   un'altra. */
 
 function mostraRispondi() {
-  const salvata = leggiMemoria()[stazione.numero] || {};
-  const valore = typeof salvata.filo === "number" ? salvata.filo : 50;
+  const memoria = leggiMemoria();
+  const salvata = memoria[stazione.numero] || {};
   el("domanda-stazione").textContent = stazione.domanda;
-  el("filo").value = valore;
-  el("verso").textContent = descriviVerso(valore);
   el("pensiero").value = salvata.pensiero || "";
-  el("firma").value = leggiMemoria().firma || "";
-  el("consenso").checked = false;
-  el("lascia").disabled = false;
+  el("firma").value = memoria.firma || "";
   el("esito").textContent = "";
+  mostraRisposte(salvata.risposte || []);
+  mostraRighe(salvata.righe || []);
+  azzeraConsensi();
+  el("lascia").disabled = false;
 }
 
-el("filo").addEventListener("input", function () {
-  const valore = Number(el("filo").value);
-  el("verso").textContent = descriviVerso(valore);
-  spostaNodo(stazione.numero, valore);
-});
+/* Dagli id alle parole: `campo` è "frase" o "breve". Un id che non
+   esiste più si salta. */
+function leggiRisposte(scelte, campo) {
+  return RISPOSTE
+    .filter(function (r) { return (scelte || []).includes(r.id); })
+    .map(function (r) { return r[campo]; });
+}
 
-el("filo").addEventListener("change", function () {
-  ricorda(stazione.numero, { filo: Number(el("filo").value) });
-});
+function mostraRisposte(scelte) {
+  const elenco = el("risposte");
+  elenco.textContent = "";
+  RISPOSTE.forEach(function (risposta) {
+    const etichetta = crea("label", "risposta");
+    const casella = crea("input");
+    casella.type = "checkbox";
+    casella.value = risposta.id;
+    casella.checked = scelte.includes(risposta.id);
+    casella.addEventListener("change", cambiaRisposte);
+    etichetta.appendChild(casella);
+    etichetta.appendChild(crea("span", "", risposta.frase));
+    elenco.appendChild(etichetta);
+  });
+}
+
+function risposteScelte() {
+  return Array.from(document.querySelectorAll("#risposte input:checked"), function (casella) { return casella.value; });
+}
+
+function cambiaRisposte() {
+  const salvata = leggiMemoria()[stazione.numero] || {};
+  const righe = salvata.righe || [];
+  const ultima = righe[righe.length - 1];
+
+  /* Nello stesso giorno si corregge. In un altro giorno è un ripensamento,
+     e la risposta di prima resta scritta, se non è già in una riga partita. */
+  const vecchie = salvata.risposte || [];
+  const giaScritta = ultima && ultima.giorno === salvata.giorno && String(ultima.risposte) === String(vecchie);
+  if (vecchie.length && salvata.giorno !== oggi && !giaScritta) {
+    righe.push({ giorno: salvata.giorno, risposte: vecchie, pensiero: "" });
+  }
+
+  ricorda(stazione.numero, { risposte: risposteScelte(), giorno: oggi, righe: righe });
+  mostraFilo();
+  mostraRighe(righe);
+  riapriInvio();
+}
+
+/* Il diario di chi visita: le righe di prima, dalla più vecchia. */
+function mostraRighe(righe) {
+  const elenco = el("righe");
+  elenco.textContent = "";
+  righe.forEach(function (riga) {
+    const voce = crea("li");
+    voce.appendChild(crea("span", "servizio", scriviData(riga.giorno, { day: "numeric", month: "long" })));
+    const frasi = leggiRisposte(riga.risposte, "frase").join(" ");
+    if (frasi) voce.appendChild(crea("p", "riga-risposte", frasi));
+    if (riga.pensiero) {
+      const testo = crea("p");
+      testo.textContent = riga.pensiero;
+      voce.appendChild(testo);
+    }
+    elenco.appendChild(voce);
+  });
+  el("riquadro-righe").hidden = righe.length === 0;
+}
+
+/* Un pensiero partito diventa una riga, e il foglio torna bianco. Mentre
+   partiva, però, si può aver aperto un'altra stazione o scritto altro:
+   quello che c'è sotto gli occhi non si tocca. */
+function aggiungiRiga(numero, riga) {
+  const righe = ((leggiMemoria()[numero] || {}).righe || []).concat(riga);
+  ricorda(numero, { righe: righe, giorno: riga.giorno });
+  if (stazione.numero !== numero) {
+    ricorda(numero, { pensiero: "" });
+    return;
+  }
+  mostraRighe(righe);
+  if (el("pensiero").value.trim() !== riga.pensiero) return;
+  ricorda(numero, { pensiero: "" });
+  el("pensiero").value = "";
+  azzeraConsensi();
+}
+
+/* Ogni pensiero ha i suoi consensi: non si ricordano e non si ereditano. */
+function azzeraConsensi() {
+  document.querySelectorAll(".consensi input").forEach(function (casella) { casella.checked = false; });
+}
+
+function riapriInvio() {
+  el("esito").textContent = "";
+  el("lascia").disabled = false;
+}
 
 el("pensiero").addEventListener("input", function () {
   ricorda(stazione.numero, { pensiero: el("pensiero").value });
-  el("esito").textContent = "";
-  el("lascia").disabled = false;
+  riapriInvio();
+});
+
+/* Per chi scrive da un computer non suo: via righe, risposte, bozze e firma.
+   Quello che è già partito resta nel foglio di Alberto. */
+el("dimentica").addEventListener("click", function () {
+  try {
+    localStorage.removeItem(CHIAVE_MEMORIA);
+  } catch (errore) {
+    /* Se la memoria è bloccata non c'è niente da cancellare. */
+  }
+  mostraFilo();
+  mostraRispondi();
+  el("esito").textContent = "Cancellato da questo dispositivo.";
 });
 
 /* ---------- avvio ---------- */

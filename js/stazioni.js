@@ -8,10 +8,11 @@
    solo se ha i testi: finché manca `via` resta un nome sul filo.
 
    Per scriverne una nuova si copia la forma della prima:
-     domanda   la domanda lasciata a chi visita
+     quaestio  la domanda della stazione, sotto il nome
      via       Videtur quod: la strada
      contro    Sed contra: l'obiezione
      sponda    Da un'altra sponda: come lo dicono altrove
+     domanda   quella personale, che apre il Respondeo
      alberto   il pensiero di Alberto; se è vuoto, il riquadro
                non compare
      voci      chi parla nel colloquio: l'id è quello di OSPITI
@@ -28,13 +29,15 @@ const STAZIONI = [
     numero: 1,
     nome: "Il cielo",
     dal: "2027-01-06",
-    domanda: "Quando alzi gli occhi, che cosa c'è lassù?",
+    quaestio: "Si può essere grati di esistere senza avere nessuno da ringraziare?",
 
-    via: "Il percorso si apre nel giorno dei Magi: stranieri, di un'altra fede, che arrivano seguendo una stella. Anche la lingua ha guardato in alto. In latino *dies*, il giorno, e *deus*, il dio, vengono dalla stessa radice, il cielo luminoso. È la stessa di Zeus, di Giove, del Dyaus dei Veda. Prima di avere un nome, Dio è stato una luce.",
+    via: "I Magi vedono una stella e si mettono in viaggio. Francesco d'Assisi guarda il sole e lo chiama fratello. Agostino interroga il cielo, la luna, le stelle. Gli rispondono che il Dio che cerca ha fatto anche loro. Come si passa dalla luce di una stella al desiderio di ringraziare chi l'ha accesa?",
 
-    contro: "Senofane, nella Grecia del VI secolo avanti Cristo, risponde che se i buoi avessero mani per dipingere farebbero dèi a forma di buoi. Forse in cielo vediamo soltanto noi stessi, un po' più grandi.",
+    contro: "Senofane immagina i buoi intenti a dipingere dèi con le corna. Forse, quando la bellezza del mondo ci commuove, siamo noi a inventare un volto a cui dire grazie. E se inventassimo anche l'impersonalità del cielo, a immagine della nostra solitudine?",
 
-    sponda: "In Ghana un proverbio akan dice che nessuno mostra Dio a un bambino. Lo conosce da sé, prima di ogni prova e di ogni obiezione.",
+    sponda: "Ad Amarna, i raggi del sole finiscono in piccole mani. Nel Grande inno ad Aton, al tempo di Akhenaton, è il sole a ricevere il «tu» della preghiera. Francesco si rivolge a chi l'ha creato. Stessa luce, stesso Dio?",
+
+    domanda: "Ricordi un momento in cui ti è venuto da dire «grazie» senza sapere a chi?",
 
     alberto: "",
 
@@ -63,11 +66,12 @@ const STAZIONI = [
     },
 
     fonti: [
-      { nome: "*Dies* e *deus*", dove: "Università del Texas, lessico indoeuropeo", url: "https://lrc.la.utexas.edu/lex/master/0322" },
+      { nome: "Matteo 2,1-12", dove: "vatican.va", url: "https://www.vatican.va/archive/ITA0001/_PTQ.HTM" },
       { nome: "Senofane, frammenti 15 e 23", dove: "Enciclopedia di filosofia di Stanford", url: "https://plato.stanford.edu/entries/xenophanes/" },
       { nome: "Agostino, *Confessioni* X,6", dove: "vatican.va", url: "https://www.vatican.va/spirit/documents/spirit_20020903_agostino_it.html" },
       { nome: "Francesco, *Cantico delle creature*", dove: "testo originale", url: "https://en.wikipedia.org/wiki/Canticle_of_the_Sun" },
-      { nome: "Il proverbio akan", dove: "Koranteng-Green, 2018", url: "https://core.ac.uk/download/234694972.pdf" },
+      { nome: "*Grande inno ad Aton*", dove: "University College London", url: "https://www.ucl.ac.uk/museums-static/digitalegypt/amarna/belief.html" },
+      { nome: "Salmo 8", dove: "Bibbia CEI 2008", url: "https://www.bibbiaedu.it/CEI2008/at/Sal/8/" },
       { nome: "I temi dei tre Re", dove: "Liszt, *Christus*", url: "https://en.wikipedia.org/wiki/Christus_(Liszt)" }
     ]
   },
