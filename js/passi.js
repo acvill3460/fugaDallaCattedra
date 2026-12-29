@@ -250,8 +250,13 @@ const PASSI = {
     perche: "Furono uccisi il 23 gennaio 1945.",
     disegno: "moltke-gross.svg",
     alt: "Due candele accese alla stessa finestra sbarrata",
+    frase: {
+      testo: "Ci impiccano perché abbiamo pensato insieme.",
+      autore: "Helmuth James von Moltke, lettera alla moglie Freya, 10 gennaio 1945"
+    },
     fonti: [
       { nome: "Memoriale della Resistenza tedesca, Moltke", url: "https://www.gdw-berlin.de/en/recess/biographies/index_of_persons/biographie/view-bio/helmuth-james-graf-von-moltke/" },
+      { nome: "la lettera a Freya", url: "https://literaturkritik.de/id/10675" },
       { nome: "Groß", url: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20011007_beat-gross_it.html" }
     ]
   },
