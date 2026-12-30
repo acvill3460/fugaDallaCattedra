@@ -2,177 +2,98 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ad Diem</title>
-<meta name="description" content="Dodici stazioni sulla ricerca di Dio, dall'antichità a oggi, e ogni giorno un santo o un giusto. Dal 6 gennaio al 1° settembre 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Countdown personale verso il 1° settembre 2027, in stile breviario: frase del giorno, quiz e colloquio con un ospite di storia, filosofia e religione.">
+<title>Ad Diem — verso il 1° settembre 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/stile.css">
 </head>
-<body class="in-attesa">
+<body>
+<main class="pagina">
+  <div class="foglio">
 
-<header class="testata">
-  <h1 class="marchio">Ad Diem</h1>
-  <p class="data" id="data"></p>
-</header>
+    <header class="intestazione">
+      <p class="rubrica-eyebrow">Oggi</p>
+      <p class="data-odierna" id="data-odierna">…</p>
+    </header>
 
-<!-- ============ INGRESSO ============ -->
-<section class="ingresso">
-  <img class="ingresso-figura" src="img/benedetto.svg" width="300" height="380" alt="Disegno di san Benedetto sotto un arco, con il libro della Regola aperto e il corvo sulla spalla">
-  <div class="ingresso-testo">
-    <blockquote class="motto">Non si può giungere per una sola via a un mistero così grande</blockquote>
-    <p class="servizio">Simmaco, prefetto di Roma, anno 384</p>
-    <p class="benvenuto">Benedetto da Norcia ti accoglie con la domanda che faceva ai novizi: cerchi davvero Dio?</p>
-    <p class="ingresso-azioni">
-      <a class="bottone-pieno" id="entra" href="#stazione">Entra</a>
-      <button type="button" class="collegamento solo-aperto" data-voce="benedetto">oppure parla con lui</button>
-    </p>
-  </div>
-</section>
+    <section class="riquadro-conto">
+      <p class="rubrica-eyebrow">Ad Diem</p>
+      <div class="numero-grande" id="giorni">—</div>
+      <p class="etichetta-conto">giorni al 1° settembre 2027</p>
+      <p class="numero-romano" id="numero-romano"></p>
+      <p class="ticker" id="dettaglio">—</p>
+    </section>
 
-<!-- ============ IL CAMMINO: stazioni e passi ============ -->
-<section class="cammino" id="cammino" aria-label="Il cammino">
-  <div class="colonna">
-    <p class="guida"><i>Un Tu o un principio?</i> A ogni stazione la stessa domanda. Il filo sale verso il Tu o scende verso il principio, secondo le tue risposte.</p>
-    <div class="scorri" id="scorri-filo">
-      <div class="filo">
-        <svg class="filo-linea" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><polyline id="filo-linea" vector-effect="non-scaling-stroke"/></svg>
-        <ol class="stazioni" id="stazioni"></ol>
-      </div>
-    </div>
+    <div class="divisore" aria-hidden="true"><span>†</span></div>
 
-    <p class="guida guida-attesa solo-attesa" id="attesa"></p>
-
-    <div class="solo-aperto">
-      <p class="guida guida-passi"><i>I passi.</i> Fra una stazione e l'altra si cammina. Ogni giorno un santo o un giusto segna il passo con la sua vita.</p>
-      <ol class="passi" id="passi"></ol>
-
-      <article class="scheda-passo" id="scheda-passo" aria-live="polite">
-        <img id="passo-disegno" width="120" height="152" alt="">
-        <div class="passo-testo">
-          <p class="rubrica" id="passo-quando"></p>
-          <h2 id="passo-nome"></h2>
-          <p class="servizio" id="passo-vita"></p>
-          <p class="passo-racconto" id="passo-racconto"></p>
-          <p class="servizio passo-fonti" id="passo-fonti"></p>
-        </div>
-        <div class="passo-musica">
-          <p class="rubrica">Musica per il cammino</p>
-          <p id="cammino-musica"></p>
-          <a class="bottone" id="cammino-ascolto" target="_blank" rel="noopener noreferrer"></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LA STAZIONE ============ -->
-<main id="stazione" class="stazione solo-aperto">
-  <article class="foglio">
-    <p class="servizio stazione-quando" id="stazione-quando"></p>
-    <h2 class="stazione-nome" id="stazione-nome"></h2>
-
-    <div class="glossa">
-      <section class="g-oggi">
-        <h3 class="rubrica">Pensiero di oggi</h3>
-        <p class="pensiero" id="pensiero-testo"></p>
-        <p class="pensiero-traduzione" id="pensiero-traduzione"></p>
-        <p class="servizio" id="pensiero-autore"></p>
-        <figure class="opera" id="opera"></figure>
-      </section>
-
-      <aside class="g-musica" aria-label="Da ascoltare">
-        <h3 class="rubrica">Da ascoltare</h3>
-        <div class="riquadro">
-          <img id="musica-disegno" class="musica-disegno" width="220" height="92" alt="">
-          <p id="musica-titolo"></p>
-          <p class="minuto" id="musica-testo"></p>
-          <a class="bottone" id="musica-ascolto" target="_blank" rel="noopener noreferrer"></a>
-        </div>
-      </aside>
-
-      <section class="g-via">
-        <h3 class="rubrica rubrica-grande" lang="la">Videtur quod</h3>
-        <p id="testo-via"></p>
-      </section>
-      <section class="g-contro">
-        <h3 class="rubrica rubrica-grande" lang="la">Sed contra</h3>
-        <p id="testo-contro"></p>
-      </section>
-      <section class="g-sponda">
-        <h3 class="rubrica rubrica-grande">Da un'altra sponda</h3>
-        <p id="testo-sponda"></p>
-      </section>
-      <section class="g-alberto" id="riquadro-alberto" hidden>
-        <h3 class="rubrica rubrica-grande">Un pensiero di Alberto</h3>
-        <p id="testo-alberto"></p>
-      </section>
-
-      <div class="g-margine">
-        <aside id="amici" aria-label="In margine, gli amici" hidden>
-          <h3 class="rubrica">In margine, gli amici</h3>
-          <ul class="amici" id="amici-pensieri"></ul>
-        </aside>
-        <aside aria-label="Le fonti">
-          <h3 class="rubrica">Le fonti</h3>
-          <ul class="riquadro fonti" id="fonti"></ul>
-        </aside>
-      </div>
-
-      <aside class="g-voci" aria-label="Le voci di questa stazione">
-        <h3 class="rubrica">Le voci di questa stazione</h3>
-        <ul class="voci" id="voci"></ul>
-      </aside>
-    </div>
-  </article>
-
-  <!-- ============ COLLOQUIO (dialogo con IA) ============ -->
-  <section class="colloquio" id="colloquio" aria-labelledby="colloquio-titolo">
-    <div class="stretto">
-      <h2 id="colloquio-titolo">Colloquio con <span id="colloquio-nome"></span></h2>
-      <p class="colloquio-chi" id="colloquio-chi"></p>
-      <div class="dialogo" id="dialogo" aria-live="polite"></div>
-      <label class="nascosto" for="domanda">La tua domanda</label>
-      <textarea id="domanda" rows="2" placeholder="Chiedi qualcosa…"></textarea>
+    <section class="riquadro-frase">
+      <p class="rubrica-eyebrow" id="frase-eyebrow">Frase del giorno</p>
+      <blockquote class="frase" id="frase-testo">…</blockquote>
+      <p class="autore" id="frase-autore"></p>
       <div class="riga-azioni">
-        <span class="servizio" id="contatore"></span>
-        <button type="button" class="bottone" id="chiedi">Chiedi</button>
+        <button type="button" class="pulsante-quieto" id="btn-sorprendimi">Sorprendimi</button>
       </div>
-      <p class="servizio avvertenza">Voce ricostruita da un modello linguistico, non una fonte: le citazioni vanno verificate sui testi. Le domande le legge Claude, l'IA di Anthropic: non scriverci dati personali.</p>
-    </div>
-  </section>
-</main>
+    </section>
 
-<!-- ============ RESPONDEO ============ -->
-<section id="respondeo" class="respondeo solo-aperto" aria-labelledby="respondeo-titolo">
-  <h2 id="respondeo-titolo" lang="la">Respondeo</h2>
-  <p class="respondeo-invito">Qui il maestro darebbe la sua risposta. La cattedra è vuota: tocca a te.</p>
+    <div class="divisore" aria-hidden="true"><span>†</span></div>
 
-  <label for="filo" id="domanda-stazione"></label>
-  <input id="filo" type="range" min="0" max="100" value="50">
-  <div class="estremi"><span>un Tu</span><output id="verso" for="filo"></output><span>un principio</span></div>
+    <section class="riquadro-quiz">
+      <p class="rubrica-eyebrow">Quiz del giorno</p>
+      <p class="quiz-domanda" id="quiz-domanda">…</p>
+      <div class="quiz-opzioni" id="quiz-opzioni"></div>
+      <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+    </section>
 
-  <label for="pensiero">Il tuo pensiero, se vuoi lasciarlo</label>
-  <textarea id="pensiero" rows="4" maxlength="600"></textarea>
-  <label class="etichetta-firma" for="firma">Firma, anche solo un'iniziale</label>
-  <input id="firma" type="text" maxlength="40" autocomplete="off">
-  <label class="consenso"><input id="consenso" type="checkbox"> <span>Può comparire su questa pagina, con la mia firma</span></label>
-  <div class="riga-azioni">
-    <span class="servizio" id="esito" role="status"></span>
-    <button type="button" class="bottone-pieno" id="lascia">Lascia il pensiero</button>
+    <div class="divisore" aria-hidden="true"><span>†</span></div>
+
+    <!-- ============ COLLOQUIO (dialogo con IA) ============ -->
+    <section class="riquadro-colloquio">
+      <p class="rubrica-eyebrow">Colloquio</p>
+      <p class="ospite-nome" id="ospite-nome">…</p>
+      <p class="ospite-epoca" id="ospite-epoca"></p>
+      <p class="ospite-presentazione" id="ospite-presentazione"></p>
+
+      <div class="dialogo" id="dialogo" aria-live="polite"></div>
+
+      <div class="colloquio-composizione">
+        <label class="etichetta-nascosta" for="campo-domanda">La tua domanda</label>
+        <textarea id="campo-domanda" rows="2" placeholder="Chiedi qualcosa all'ospite di oggi…"></textarea>
+        <div class="riga-azioni riga-azioni--colloquio">
+          <span class="contatore-scambi" id="contatore-scambi"></span>
+          <button type="button" class="pulsante-quieto" id="btn-chiedi">Chiedi</button>
+        </div>
+      </div>
+
+      <p class="avvertenza-colloquio">
+        Voce ricostruita da un modello linguistico, non una fonte. Le citazioni vanno
+        sempre verificate sui testi originali prima di usarle in classe.
+      </p>
+    </section>
+
+    <div class="divisore" aria-hidden="true"><span>†</span></div>
+
+    <!-- ============ OPERA DEL GIORNO ============ -->
+    <section class="riquadro-opera">
+      <p class="rubrica-eyebrow">Opera del giorno</p>
+      <div class="opera-cornice" id="opera-cornice"></div>
+      <div class="opera-didascalia" id="opera-didascalia"></div>
+    </section>
+
+    <footer class="colophon">
+      Countdown, frase, quiz, colloquio e opera del giorno.<br>
+      Prossimo passo, se ne varrà la pena: un piccolo livello condiviso con gli amici.
+    </footer>
+
   </div>
-  <p class="servizio">Arriva ad Alberto, in un suo foglio privato. Se lo permetti, compare nel margine dopo che lui l'ha letto. Per toglierlo basta chiederglielo.</p>
-</section>
-
-<noscript><p class="colonna">Per vedere il cammino serve JavaScript.</p></noscript>
+</main>
 
 <script src="js/contenuti.js"></script>
 <script src="js/opere.js"></script>
-<script src="js/stazioni.js"></script>
-<script src="js/passi.js"></script>
-<script src="js/colloquio.js"></script>
-<script src="js/pensieri.js"></script>
 <script src="js/app.js"></script>
+<script src="js/immagine.js"></script>
+<script src="js/colloquio.js"></script>
 </body>
 </html>
